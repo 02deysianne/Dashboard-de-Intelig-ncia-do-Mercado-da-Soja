@@ -674,9 +674,10 @@ def preparar_figura(fig, altura=360):
         margin=dict(l=12, r=14, t=45, b=12),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
+        # Fonte global maior para melhorar a leitura de todos os gráficos.
         font=dict(
             family="DM Sans",
-            size=11,
+            size=16,
             color="#000000"
         ),
         legend=dict(
@@ -686,11 +687,12 @@ def preparar_figura(fig, altura=360):
             y=1.02,
             xanchor="left",
             x=0,
-            font=dict(size=10)
+            font=dict(size=14, color="#000000")
         ),
         hoverlabel=dict(
             bgcolor="white",
-            font_size=11
+            font_size=14,
+            font_family="DM Sans"
         ),
         showlegend=True,
     )
@@ -698,15 +700,27 @@ def preparar_figura(fig, altura=360):
     fig.update_xaxes(
         showgrid=False,
         linecolor="#000000",
-        tickfont=dict(color="#000000"),
-        title_font=dict(color="#000000")
+        tickfont=dict(size=14, color="#000000"),
+        title_font=dict(size=15, color="#000000")
     )
 
     fig.update_yaxes(
         gridcolor="#EDF1ED",
         zeroline=False,
-        tickfont=dict(color="#000000"),
-        title_font=dict(color="#000000")
+        tickfont=dict(size=14, color="#000000"),
+        title_font=dict(size=15, color="#000000")
+    )
+
+    # Aumenta também textos dentro das barras, pontos e anotações.
+    fig.update_traces(
+        selector={"type": "bar"},
+        textfont=dict(size=14, color="#000000")
+    )
+    fig.update_layout(
+        annotations=[
+            dict(a, font=dict(a.get("font", {}), size=14, color="#000000"))
+            for a in fig.layout.annotations
+        ] if fig.layout.annotations else None
     )
 
     fig.update_layout(
